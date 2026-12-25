@@ -1,0 +1,137 @@
+/* ほぐし水ページ(夜の空):style.css の上に色だけ重ねて変える */
+:root {
+  --ink: #f4f1ff;
+  --ink-soft: #d6d4f7;
+  --accent: #ffe08a;          /* 月の黄色 */
+  --silver: rgba(214,212,255,.5);
+}
+body { background: #2b2a78; }
+.sky {
+  background: linear-gradient(180deg, #131a45 0%, #232272 30%, #4a3c9c 58%, #6a73c8 80%, #86bff0 100%);
+}
+.glow-a { background: radial-gradient(closest-side, rgba(150,120,255,.5), transparent); }
+.glow-b { background: radial-gradient(closest-side, rgba(120,200,255,.5), transparent); }
+.glow-c { background: radial-gradient(closest-side, rgba(176,140,255,.5), transparent); }
+
+/* お月様(黄色) */
+.moon {
+  top: 30px; right: 26px; width: 54px; height: 54px;
+  box-shadow: inset -13px 8px 0 0 #ffe58f;
+  filter: drop-shadow(0 0 12px rgba(255,226,130,.85)) drop-shadow(0 0 30px rgba(255,226,130,.45));
+}
+.cloud { filter: none !important; }
+.c1 { opacity: .16; } .c2 { opacity: .12; } .c3 { opacity: .2; } .c4 { opacity: .3; } .c5 { opacity: .36; }
+
+/* 表紙:2人の横長写真(月あかりの縁取り) */
+.page { width: min(100% - 36px, 460px); }
+.duo { position: relative; margin: 0 -6px; }
+.duo::before {    /* 写真のうしろの、紫と水色のぼんやりした光 */
+  content: ""; position: absolute; inset: -34px -30px -20px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(150,130,255,.6), rgba(120,190,255,.22) 65%, transparent);
+  animation: halo 6s ease-in-out infinite alternate;
+}
+.duo-frame {
+  position: relative; z-index: 1; aspect-ratio: 4 / 3.3; padding: 5px; border-radius: 30px 30px 120px 120px;
+  background: linear-gradient(160deg, rgba(255,240,190,.95), rgba(190,170,255,.55) 55%, rgba(140,200,255,.75));
+  box-shadow: 0 0 0 7px rgba(190,170,255,.12), 0 0 0 8px rgba(255,226,130,.6), 0 24px 50px rgba(10,10,60,.5);
+}
+.duo-frame img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 68% 28%; display: block; border-radius: 26px 26px 116px 116px;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+}
+.duo .spark { background: #ffe58f; filter: drop-shadow(0 0 5px rgba(255,226,130,.9)); }
+.duo .s1 { top: -8px; right: 12px; } .duo .s2 { top: 42%; left: -14px; background: #cfe8ff; } .duo .s3 { bottom: 12%; right: -10px; }
+.profile .catch { margin-top: 18px; position: relative; z-index: 2; }
+.profile .name-en { position: relative; z-index: 2; }
+
+/* 文字(夜空に浮かぶように、うすい影を付ける) */
+.name-en { text-shadow: 0 0 22px rgba(170,150,255,.9), 0 0 4px rgba(255,255,255,.4); }
+.catch, .name, .bio, .heading .ja, .footer { text-shadow: 0 1px 10px rgba(20,16,80,.65); }
+.heading .en { text-shadow: 0 0 16px rgba(170,150,255,.8); }
+.heading .en::before { background: linear-gradient(90deg, transparent, rgba(255,226,130,.9)); box-shadow: 0 0 8px rgba(255,226,130,.6); }
+.heading .en::after  { background: linear-gradient(270deg, transparent, rgba(255,226,130,.9)); box-shadow: 0 0 8px rgba(255,226,130,.6); }
+
+/* ガラスのボタン(濃い紫のすりガラス風) */
+.glass {
+  background: linear-gradient(135deg, rgba(58,50,140,.72), rgba(90,86,190,.5) 55%, rgba(62,56,150,.68));
+  border: 1px solid rgba(214,212,255,.45);
+  box-shadow: 0 8px 24px rgba(10,10,60,.35), inset 0 0 18px rgba(170,160,255,.18);
+}
+.glass::after { background: linear-gradient(100deg, transparent, rgba(255,240,190,.55), transparent); }
+@media (hover: hover) {
+  .glass:hover { box-shadow: 0 0 26px rgba(255,226,130,.45), 0 12px 28px rgba(10,10,60,.45), inset 0 0 18px rgba(190,180,255,.35); }
+}
+.icon { background: linear-gradient(145deg, #fff6d2, #c9d6ff); box-shadow: 0 0 0 1px rgba(255,226,130,.6), inset 0 0 8px #fff; }
+.icon svg { stroke: #4a3c9c; }
+.thumb { background: #3a3490; }
+.tag { color: #4a3c9c; background: rgba(255,226,130,.85); }
+.more summary::before { color: #ffe58f; }
+.toast { background: rgba(40,34,110,.95); color: #f4f1ff; }
+.notice { color: #2b2a78; }
+
+@media (min-width: 900px) {
+  .page { display: block; width: min(100% - 80px, 520px); padding-top: 64px; }
+  .profile { position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
+  .contents > .section:first-child { margin-top: 56px; }
+  .moon { top: 46px; right: 7%; width: 72px; height: 72px; box-shadow: inset -17px 11px 0 0 #ffe58f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c1 { left: 5%; } .c2 { left: 45%; } .c3 { left: -10%; } .c4 { left: 30%; } .c5 { left: 60%; }
+}
+
+/* ===== 新しい構成のパーツ ===== */
+.contents { margin-top: 44px; }
+.feature { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border-radius: 26px; min-height: 92px;
+  background: linear-gradient(135deg, rgba(255,214,120,.28), rgba(90,86,190,.65) 45%, rgba(62,56,150,.75)); border-color: rgba(255,226,130,.7);
+  box-shadow: 0 0 28px rgba(255,226,130,.3), 0 10px 28px rgba(10,10,60,.4), inset 0 0 18px rgba(255,236,170,.2); }
+.feature .icon { width: 58px; height: 58px; } .feature .icon svg { width: 28px; height: 28px; }
+.feature .title { font-size: 17px; }
+.feature .note { color: #ffe9a8; }
+.kicker { font-family: var(--en); font-style: italic; font-size: 15px; color: #ffe58f; letter-spacing: .08em; }
+.play-pill { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 14px; padding-left: 3px;
+  color: #3b2f86; background: linear-gradient(145deg, #fff3c4, #ffd96a); box-shadow: 0 0 16px rgba(255,226,130,.8); animation: pulse 2.8s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); box-shadow: 0 0 24px rgba(255,226,130,1); } }
+
+.track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 18px 18px; margin: 0 -18px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: none; width: min(72vw, 270px); scroll-snap-align: center; display: flex; flex-direction: column; padding: 8px; border-radius: 24px; }
+.slide .thumb { position: relative; }
+.slide .play { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  background: rgba(40,34,110,.55); border: 1px solid rgba(255,255,255,.7); }
+.slide .play::after { content: ""; position: absolute; left: 18px; top: 14px; border-left: 14px solid #ffe58f; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.slide .text { padding: 10px 6px 4px; gap: 6px; }
+.slide .title { font-size: 13.5px; line-height: 1.6; }
+.swipe { text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--ink-soft); margin-top: -4px; }
+
+.bubbles { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 8px; }
+.bubble { display: flex; flex-direction: column; align-items: center; gap: 8px; color: inherit; text-decoration: none; font: inherit; background: none; border: 0; cursor: pointer; padding: 4px 0; }
+.bubble .icon { width: 62px; height: 62px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #d9d4ff 55%, #b7d9ff); box-shadow: 0 0 0 1px rgba(255,226,130,.55), 0 0 22px rgba(170,150,255,.6), inset 0 0 10px #fff;
+  transition: transform .25s ease, box-shadow .25s ease; }
+.bubble .icon svg { width: 27px; height: 27px; }
+.bubble .label { font-size: 11px; letter-spacing: .06em; }
+@media (hover: hover) { .bubble:hover .icon { transform: translateY(-4px); box-shadow: 0 0 0 1px #ffe58f, 0 0 30px rgba(255,226,130,.7), inset 0 0 10px #fff; } }
+.bubble:active .icon { transform: scale(.92); }
+.bubble:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
+
+.members { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.panel { display: flex; flex-direction: column; gap: 9px; padding: 14px 12px 14px; border-radius: 24px;
+  background: linear-gradient(160deg, rgba(58,50,140,.72), rgba(90,86,190,.42)); border: 1px solid rgba(214,212,255,.4); box-shadow: 0 8px 24px rgba(10,10,60,.35), inset 0 0 18px rgba(170,160,255,.15); }
+.m-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 4px; }
+.m-en { font-family: var(--en); font-style: italic; font-size: 26px; line-height: 1.1; color: #ffe58f; text-shadow: 0 0 14px rgba(255,226,130,.5); }
+.m-ja { font-size: 10.5px; letter-spacing: .4em; text-indent: .4em; color: var(--ink-soft); }
+.chip { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 10px 5px 6px; border-radius: 999px; color: inherit; text-decoration: none; font: inherit; cursor: pointer; text-align: left;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(214,212,255,.3); transition: transform .2s ease, background .2s ease; }
+.chip .icon { width: 32px; height: 32px; } .chip .icon svg { width: 17px; height: 17px; }
+.chip-title { font-size: 12.5px; font-weight: bold; flex: 1; }
+.soon { font-size: 9.5px; color: #ffe9a8; letter-spacing: .06em; }
+@media (hover: hover) { .chip:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); } }
+.chip:active { transform: scale(.96); }
+.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 900px) { .track { padding-left: 0; padding-right: 0; margin: 0; flex-wrap: wrap; overflow: visible; } .slide { width: calc(50% - 7px); } .swipe { display: none; } }
+
+.chip.pagelink { background: linear-gradient(135deg, rgba(255,224,138,.3), rgba(255,255,255,.12)); border-color: rgba(255,226,130,.75); box-shadow: 0 0 14px rgba(255,226,130,.25); }
+.chip.pagelink .icon { background: linear-gradient(145deg, #fff3c4, #ffd96a); }
+.chip.pagelink .icon svg { stroke: #6b4f00; }
+.go { color: #ffe58f; font-family: var(--en); font-size: 17px; }
