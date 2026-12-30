@@ -22,7 +22,9 @@
   hero.append(stage, el("p", "catch", p.catchcopy), el("p", "name-en", NAME_EN), el("h1", "name", NAME), el("p", "bio", p.bio));
   if (p.more) {
     const more = el("details", "more");
-    more.append(el("summary", "glass", "もっと読む"), el("p", "bio", p.more));
+    const label = el("summary", "glass", "もっと読む");
+    more.addEventListener("toggle", () => { label.textContent = more.open ? "閉じる" : "もっと読む"; });
+    more.append(label, el("p", "bio", p.more));
     hero.append(more);
   }
   document.title = `${NAME} | Links`;
