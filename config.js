@@ -13,7 +13,7 @@ window.SITE = {
   // other:他己紹介 / color:"lavender"(薄紫) か "yellow"(薄黄色)
   members: [
     {
-      id: "yuri", en: "Yuri", name: "百瀬悠里", video: "https://youtu.be/N6B43-QMQYE", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
+      id: "yuri", en: "Yuri", name: "佐伯悠里", video: "https://youtu.be/N6B43-QMQYE", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
       mbti: "INTP", tags: ["MBTI大好き"], color: "lavender",
       catchcopy: "考えることが好き。気になることはとことん。",
       comment: "みんなが病まないような考え方ができたらなと思います",

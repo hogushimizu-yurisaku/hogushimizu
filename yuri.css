@@ -1,0 +1,78 @@
+/* ゆりのページ:静かな夕空。style.css の上に重ねる */
+:root { --ink: #fff; --ink-soft: #f6f3fb; --accent: #ffdbe4; }
+body { background: #e4b3b6; }
+.dusk { position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none; }
+#dusk { width: 100%; height: 100%; display: block; }
+
+.page { padding-top: calc(70px + env(safe-area-inset-top)); }
+
+/* 写真:細い白ふちと、やわらかい月明かり */
+.portrait::before { background: radial-gradient(closest-side, rgba(255,244,236,.4), transparent); }
+.portrait::after, .orbit { display: none; }
+.frame { padding: 5px; background: rgba(255,255,255,.75); box-shadow: 0 0 30px 6px rgba(255,236,232,.45), 0 20px 40px rgba(45,55,95,.3); }
+.frame img { -webkit-mask-image: none; mask-image: none; }
+.spark { width: 11px; height: 11px; opacity: .85; }
+.s1 { width: 14px; height: 14px; }
+
+.profile { text-shadow: 0 1px 10px rgba(50,55,100,.55); }
+.name-en { margin-top: 4px; font-size: 64px; color: #fff; text-shadow: 0 0 20px rgba(255,235,235,.55), 0 2px 12px rgba(50,55,100,.4); }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.tag-glow { padding: 4px 14px; border-radius: 99px; font-size: 11.5px; letter-spacing: .08em; border: 1px solid rgba(255,255,255,.65); background: rgba(80,85,135,.28); }
+.yuri-catch { margin-top: 22px; font-size: 14px; letter-spacing: .06em; line-height: 1.9; }
+.profile .bio { margin-top: 8px; font-size: 12.5px; max-width: 30em; }
+.profile .more[open] .bio { text-shadow: none; padding: 18px; border-radius: 20px; background: rgba(82,82,128,.66); }
+
+/* ボタン:夕空の色の、すりガラス */
+.contents .glass, .more summary { color: #fff; text-shadow: none; background: rgba(86,88,138,.5); border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 0 16px rgba(255,232,236,.35), 0 8px 22px rgba(70,60,110,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.contents .glass .note { color: #f6e9f1; }
+.contents .glass .arrow { color: #fff; }
+.contents .icon { background: rgba(255,255,255,.92); color: #6a648f; }
+.contents .icon svg { stroke: #6a648f; }
+@media (hover: hover) { .contents .glass:hover { box-shadow: 0 0 28px rgba(255,240,240,.75), 0 8px 22px rgba(70,60,110,.2); } }
+.heading .en, .heading .ja { color: #fff; text-shadow: 0 1px 8px rgba(115,70,110,.75), 0 0 16px rgba(115,70,110,.5); }
+.footer { color: #6d4f6b; }
+@media (min-width: 900px) { .page { width: 440px; display: block; } }
+
+/* ===== 上の部分も、順番にふわっと出て、ゆっくり動く ===== */
+.profile > * { animation: rise 1s ease both; }
+.profile > :nth-child(2) { animation-delay: .15s; }
+.profile > :nth-child(3) { animation-delay: .3s; }
+.profile > :nth-child(4) { animation-delay: .45s; }
+.profile > :nth-child(5) { animation-delay: .6s; }
+.profile > :nth-child(6) { animation-delay: .75s; }
+.profile > :nth-child(7) { animation-delay: .9s; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.portrait .frame { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.name-en { animation: rise 1s .15s ease both, glimmer 4s 1.2s ease-in-out infinite; }
+@keyframes glimmer { 50% { text-shadow: 0 0 34px rgba(255,235,235,.95), 0 2px 12px rgba(50,55,100,.4); } }
+.tag-glow { animation: bob 4s ease-in-out infinite; }
+.tag-glow:nth-child(2) { animation-delay: -2s; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+
+/* ===== おすすめ動画:右から左へ流れる ===== */
+.videos { padding-bottom: 8px; }
+.videos .section { margin-top: 56px; }
+.marquee { overflow: hidden; padding: 10px 0 18px; }
+.m-track { display: flex; width: max-content; animation: flow 42s linear infinite; }
+.m-set { display: flex; gap: 16px; padding-right: 16px; }
+@keyframes flow { to { transform: translateX(-50%); } }
+.marquee:hover .m-track, .marquee:active .m-track, .marquee:focus-within .m-track { animation-play-state: paused; }
+.video-card { display: flex; flex-direction: column; gap: 8px; width: 240px; padding: 8px 8px 12px; border-radius: 20px; color: #fff; text-decoration: none;
+  background: rgba(86,88,138,.55); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 0 16px rgba(255,232,236,.35); }
+.v-thumb { display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #6c6f9d; }
+.v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-title { font-size: 12px; line-height: 1.6; text-align: center; padding: 0 4px; }
+
+/* ===== PC:左に写真とプロフィール、右にSNS ===== */
+@media (min-width: 900px) {
+  .page { display: grid; grid-template-columns: 400px 420px; justify-content: center; column-gap: 72px; align-items: start; width: auto; }
+  .contents .section:first-child { margin-top: 0; }
+  .video-card { width: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile > *, .portrait .frame, .name-en, .tag-glow, .m-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}
