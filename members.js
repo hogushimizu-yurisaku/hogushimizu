@@ -66,6 +66,12 @@
       detail.append(box);
     }
     const sns = el("div", "d-sns");
+    const page = (site.pages || {})[m.id];
+    if (page) {
+      const pg = linkBox({ url: page }, "chip pagelink");
+      pg.append(icon("star"), el("span", "chip-title", "個人ページ"), el("span", "go", "→"));
+      sns.append(pg);
+    }
     for (const item of list(site[m.sns])) {
       const a = linkBox(item, "chip");
       a.append(icon(item.icon), el("span", "chip-title", item.title));

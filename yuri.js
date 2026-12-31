@@ -56,7 +56,7 @@
   };
   const add = (en, ja, items) => { if (items.length) main.append(section(en, ja, rows(items))); };
 
-  add("Follow", "ゆりのSNS", list(site.personal));
+  add("Follow", "ゆりのSNS", [...list(site.personal), { title: "ほぐし水ページ", note: "2人のページはこちら", icon: "star", url: "index.html" }]);
   add("YouTube", "2人で発信しています", [
     ...list(site.youtube),
     ...(me.video ? [{ title: `${me.mbti}の動画`, note: "ゆりのタイプの話", icon: "star", url: me.video }] : []),

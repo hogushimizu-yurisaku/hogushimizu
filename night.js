@@ -155,7 +155,7 @@
       const pageUrl = (site.pages || {})[en.toLowerCase()];
       if (pageUrl) {
         const pg = linkBox({ url: pageUrl }, "chip pagelink");
-        pg.append(icon("star"), el("span", "chip-title", `${ja}のページ`), el("span", "go", "→"));
+        pg.append(icon("star"), el("span", "chip-title", "個人ページ"), el("span", "go", "→"));
         card.append(pg);
       }
       for (const item of items) {
