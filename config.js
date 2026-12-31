@@ -9,7 +9,7 @@
 window.SITE = {
 
   // 個人ページ(ある人だけ書く)
-  pages: { yuri: "yuri.html" },
+  pages: { yuri: "yuri.html", sakura: "sakura.html" },
 
   // ⓪ メンバー紹介(members.html)
   // catchcopy:大きめの一言 / comment:そのあとの文 / facts:["項目名", "内容"](行を足せば増えます)

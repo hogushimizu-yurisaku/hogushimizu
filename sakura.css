@@ -1,0 +1,203 @@
+/* 雑誌風:表紙と目次 */
+:root { --paper: #f4f5f7; --ink: #25272b; --sub: #7b8088; --accent: #98a1ad; --rule: #d3d7dd; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif; color: var(--ink); background: var(--paper); min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+.page { width: min(100% - 32px, 440px); margin: 0 auto; padding-top: calc(16px + env(safe-area-inset-top)); counter-reset: page; }
+.profile { text-align: center; }
+.issue { font-family: "Bodoni Moda", serif; font-size: 10px; letter-spacing: .3em; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; }
+.masthead { position: relative; z-index: 1; font-family: "Bodoni Moda", "Didot", serif; font-size: clamp(96px, 32vw, 148px); line-height: 1; letter-spacing: -.02em; margin-bottom: -.2em; }
+.portrait { position: relative; margin-bottom: 26px; }
+.frame { aspect-ratio: 4 / 5; }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.coverlines { position: absolute; left: 16px; bottom: 16px; text-align: left; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
+.line-en { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 32px; line-height: 1.1; }
+.line-ja { font-size: 14px; letter-spacing: .12em; }
+.spark { display: none; }
+.catch { font-size: 21px; font-weight: 700; line-height: 1.6; }
+.name { font-size: 13px; font-weight: 500; letter-spacing: .3em; margin: 12px 0; }
+.name::before { content: "— "; } .name::after { content: " —"; }
+.bio { white-space: pre-line; font-size: 13px; line-height: 2.1; text-align: left; }
+.more { margin-top: 16px; }
+.more summary { display: inline-block; list-style: none; cursor: pointer; font-family: "Bodoni Moda", serif; font-style: italic; font-size: 15px; border-bottom: 1px solid var(--ink); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: " →"; }
+.more[open] .bio { margin-top: 14px; }
+
+.section { margin-top: 56px; counter-increment: page; }
+.heading { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: end; border-top: 2px solid var(--ink); padding-top: 10px; margin-bottom: 8px; font-weight: 500; }
+.heading::before { content: "0" counter(page); grid-row: span 2; font-family: "Bodoni Moda", serif; font-size: 52px; line-height: 1; color: var(--accent); }
+.heading .en { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 28px; line-height: 1.1; }
+.heading .ja { font-size: 11px; letter-spacing: .2em; color: var(--sub); }
+
+.row, .video, .card { color: inherit; text-decoration: none; font: inherit; cursor: pointer; text-align: left; background: none; border: 0; transition: opacity .2s; }
+.row, .video { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 2px; border-bottom: 1px solid var(--rule); }
+.icon { flex: none; width: 30px; height: 30px; display: grid; place-items: center; overflow: hidden; }
+.icon svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.icon img { width: 100%; height: 100%; object-fit: cover; }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.title { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.note, .tag { font-size: 11px; color: var(--sub); }
+.arrow { font-family: "Bodoni Moda", serif; font-size: 0; }
+.arrow::after { content: "→"; font-size: 17px; color: var(--accent); }
+.thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video .thumb { flex: none; width: 118px; }
+.video .title { font-size: 14px; line-height: 1.6; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 8px; }
+.card { display: flex; flex-direction: column; }
+.card .text { flex: none; padding-top: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.card .title { font-size: 14px; }
+@media (hover: hover) { .row:hover, .video:hover, .card:hover, .more summary:hover { opacity: .6; } }
+.row:active, .video:active, .card:active { opacity: .45; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.footer { text-align: center; font-family: "Bodoni Moda", "Shippori Mincho", serif; font-size: 12px; letter-spacing: .2em; margin-top: 64px; padding: 24px 20px calc(36px + env(safe-area-inset-bottom)); }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 12px 22px; font-size: 13px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+.notice { background: #fff; padding: 20px; margin: 30px auto; }
+@media (min-width: 900px) {
+  .page { width: min(100% - 80px, 960px); display: grid; grid-template-columns: 440px 1fr; gap: 72px; align-items: start; padding-top: 40px; }
+  .masthead { font-size: 148px; }
+  .contents > .section:first-child { margin-top: 0; }
+}
+
+.name-en, .orbit { display: none; }
+
+/* ===== さくら:白・グレー・銀 ===== */
+body { background: linear-gradient(180deg, #fafafb 0%, #eef0f3 55%, #e4e7ec 100%); background-attachment: fixed; }
+.issue { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); color: var(--sub); }
+.masthead {   /* 銀色にきらめく大きな題字 */
+  background: linear-gradient(100deg, #8c939d 0%, #e9ecf0 28%, #a9b0b9 50%, #f6f7f9 72%, #8c939d 100%); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: shine 9s ease-in-out infinite alternate; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)); letter-spacing: .01em;
+}
+@keyframes shine { to { background-position: 100% 0; } }
+.frame { position: relative; padding: 7px; background: linear-gradient(150deg, #fff, #cfd4db 45%, #f7f8fa 70%, #b5bbc4); box-shadow: 0 18px 40px rgba(60,66,78,.18); }
+.frame img { filter: saturate(.92); }
+.frame::after { content: ""; position: absolute; inset: 7px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); pointer-events: none; }
+.coverlines { color: #fff; text-shadow: 0 1px 14px rgba(40,46,58,.55); }
+.line-en { letter-spacing: .04em; }
+.catch { font-size: 19px; letter-spacing: .04em; }
+.name { color: var(--sub); }
+.heading { border-top: 1px solid var(--ink); }
+.heading::before { background: linear-gradient(160deg, #7e8691, #d7dbe1 55%, #8f97a2); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.row, .video { border-bottom: 1px solid var(--rule); }
+.arrow::after { color: var(--accent); }
+.icon svg { stroke: #4a4f57; }
+.toast { background: #3a3d43; }
+@media (prefers-reduced-motion: reduce) { .masthead { animation: none; } }
+.masthead { font-size: clamp(64px, 21.5vw, 100px); margin-bottom: -.12em; text-align: center; padding: 0 .05em;
+  background-image: linear-gradient(100deg, #6f7783 0%, #c9ced6 28%, #8d95a0 50%, #dfe3e8 72%, #6f7783 100%); background-size: 200% 100%; }
+@media (min-width: 900px) { .masthead { font-size: 104px; } }
+
+/* 動画のサムネは、ページに合わせて銀色のモノトーンに(さわる・マウスを乗せると元の色に戻る) */
+.thumb { background: #dfe2e7; position: relative; }
+.thumb img { filter: grayscale(1) contrast(.95) brightness(1.06); transition: filter .5s ease; }
+.thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(150,160,175,.18)); pointer-events: none; transition: opacity .5s ease; }
+@media (hover: hover) { .card:hover .thumb img, .video:hover .thumb img { filter: none; } .card:hover .thumb::after, .video:hover .thumb::after { opacity: 0; } .card:hover, .video:hover { opacity: 1; } }
+.card:active .thumb img, .video:active .thumb img { filter: none; }
+
+/* 銀の文字を濃くして読みやすく */
+:root { --sub: #5d636c; --accent: #6f7782; }
+.masthead { background-image: linear-gradient(100deg, #3c424b 0%, #8a929d 30%, #4b525c 52%, #959ca7 74%, #3c424b 100%); background-size: 200% 100%; filter: drop-shadow(0 1px 0 rgba(255,255,255,.8)); }
+.heading::before { background: linear-gradient(160deg, #4a505a, #98a0ab 55%, #565d68); -webkit-background-clip: text; background-clip: text; }
+.issue { color: #4d535c; }
+.heading .ja, .note, .tag { color: var(--sub); }
+.icon svg { stroke: #2f333a; }
+.arrow::after { color: #4d535c; }
+
+/* 純白のイメージ:背景をより白く、文字は少しゆったり */
+body { background: linear-gradient(180deg, #ffffff 0%, #f6f7f9 50%, #eceff3 100%); background-attachment: fixed; }
+.catch { font-size: 20px; line-height: 1.8; letter-spacing: .08em; white-space: pre-line; font-weight: 500; }
+.bio { text-align: center; letter-spacing: .06em; }
+.line-en { font-size: 26px; }
+
+/* 題字の細い線を太く(コントラストをゆるめて、太さも出す) */
+.masthead { font-weight: 800; font-optical-sizing: none; font-variation-settings: "opsz" 8; letter-spacing: .02em; }
+.heading::before { font-weight: 700; font-optical-sizing: none; font-variation-settings: "opsz" 8; }
+
+/* PCでもスマホと同じ縦1列(ほぐし水ページと同じ) */
+@media (min-width: 900px) {
+  .page { display: block; width: min(100% - 80px, 520px); padding-top: 40px; }
+  .contents > .section:first-child { margin-top: 56px; }
+  .masthead { font-size: clamp(64px, 21.5vw, 100px); }
+  .masthead { font-size: 100px; }
+}
+.masthead { font-size: clamp(54px, 17.5vw, 88px); }
+@media (min-width: 900px) { .masthead { font-size: 96px; } }
+
+/* ===== 題字・見出しの書体を、細すぎず上品な Cormorant Garamond に ===== */
+.issue, .masthead, .heading::before, .heading .en, .line-en, .more summary, .footer, .arrow { font-family: "Cormorant Garamond", "Shippori Mincho", serif; }
+.masthead { font-weight: 600; font-optical-sizing: auto; font-variation-settings: normal; letter-spacing: .14em; text-indent: .14em;
+  font-size: clamp(54px, 19vw, 92px); margin-bottom: -.08em; }
+@media (min-width: 900px) { .masthead { font-size: 96px; } }
+.heading::before { font-weight: 600; font-variation-settings: normal; font-size: 56px; }
+.heading .en { font-size: 32px; font-weight: 500; }
+.issue { font-size: 11px; font-weight: 600; letter-spacing: .32em; }
+.line-en { font-size: 34px; font-weight: 500; letter-spacing: .04em; }
+
+/* お仕事の連絡先(紹介文の下) */
+.bio { text-align: center; font-size: 13px; letter-spacing: .14em; }
+.contact-wrap { margin-top: 16px; display: flex; justify-content: center; }
+.contact-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 20px 8px 16px; border-radius: 999px; color: var(--ink); text-decoration: none; font: inherit; cursor: pointer;
+  background: rgba(255,255,255,.85); border: 1px solid #3a3e46; box-shadow: 0 6px 18px rgba(60,66,78,.12); transition: transform .2s ease, background .2s ease; }
+.contact-btn .icon { width: 26px; height: 26px; } .contact-btn .icon svg { width: 20px; height: 20px; }
+.contact-btn .text { flex: none; }
+.c-title { font-family: "Cormorant Garamond", serif; font-size: 18px; font-weight: 600; letter-spacing: .12em; }
+@media (hover: hover) { .contact-btn:hover { background: #fff; transform: translateY(-2px); } }
+.contact-btn:active { transform: scale(.97); }
+.contact-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* プロフィール(特技など) */
+.facts { margin-top: 6px; }
+.facts > div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; align-items: baseline; padding: 14px 2px; border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: 11.5px; letter-spacing: .26em; color: var(--sub); }
+.facts dd { font-size: 15px; font-weight: 700; line-height: 1.7; letter-spacing: .04em; }
+
+/* 動画のサムネ:白黒をやめて、くすんだやさしい色+白いフチ(写真のプリント風) */
+.thumb { padding: 5px; background: #fff; box-shadow: 0 0 0 1px #d6dae0, 0 6px 16px rgba(60,66,78,.08); }
+.thumb img { filter: saturate(.5) contrast(.93) brightness(1.07); }
+.thumb::after { display: none; }
+@media (hover: hover) { .card:hover .thumb img, .video:hover .thumb img { filter: none; } }
+.masthead { font-size: clamp(46px, 15.5vw, 80px); letter-spacing: .1em; text-indent: .1em; white-space: nowrap; }
+@media (min-width: 900px) { .masthead { font-size: 84px; } }
+.heading::before, .issue, .footer { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* ===== 題字:大きく、写真にかぶせる(雑誌の表紙風) ===== */
+.masthead {
+  font-family: "Playfair Display", "Didot", serif; font-weight: 500; font-optical-sizing: auto;
+  font-size: clamp(64px, 23vw, 104px); letter-spacing: .01em; text-indent: 0; line-height: .95;
+  position: relative; z-index: 3; margin: 6px 0 0; margin-bottom: -.62em; padding-top: 6px;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: #2b2f36; -webkit-text-fill-color: #2b2f36; animation: none;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 6px 18px rgba(255,255,255,.35));
+}
+@media (min-width: 900px) { .masthead { font-size: 112px; } }
+.frame { z-index: 1; }
+
+/* ===== PC:左=さくら(写真・プロフィール・さくらのSNS) / 右=ほぐし水。スマホは1列のまま ===== */
+@media (min-width: 900px) {
+  .page { display: grid; grid-template-columns: 440px 1fr; gap: 72px; align-items: start; width: min(100% - 80px, 960px); padding-top: 40px; }
+  .col-right > .section:first-child { margin-top: 0; }
+  .contents > .section:first-child { margin-top: 0; }
+  .masthead { font-size: 100px; }
+}
+@media (min-width: 900px) { .col-right { counter-reset: page; } }   /* PCは右の列も01から数える */
+
+/* 公開版:写真の下の配置と、他己紹介 */
+.catch { margin-top: 26px; }
+.profile > .bio { text-align: center; }
+.profile .section { text-align: left; }
+.profile .heading { text-align: left; }
+.voice { font-size: 14px; line-height: 2.1; padding: 14px 2px; border-bottom: 1px solid var(--rule); }
+.contact-wrap { flex-direction: column; align-items: center; gap: 12px; }
+.coverlines { z-index: 2; }
+.profile > .catch { font-size: clamp(15px, 4.2vw, 17px); letter-spacing: .04em; }
+.voice-from { font-size: 11.5px; letter-spacing: .2em; color: var(--sub); margin-bottom: 6px; }
+
+/* PC:左=写真、右=プロフィールとSNS、下=ほぐし水 */
+.sub-head { font-size: 11.5px; letter-spacing: .26em; color: var(--sub); margin: 24px 0 2px; }
+.duo-area .grid { margin-bottom: 10px; }
+@media (min-width: 900px) {
+  .duo-area { grid-column: 1 / -1; width: 100%; max-width: 640px; justify-self: center; margin-top: -16px; }
+}
