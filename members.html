@@ -11,22 +11,17 @@
 <meta property="og:title" content="ほぐし水 | メンバー紹介">
 <meta property="og:description" content="人と人が出会う、きっかけをつくる。">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2b2a78">
+<meta name="theme-color" content="#e9eee6">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="night.css">
 <link rel="stylesheet" href="members.css">
+<link rel="stylesheet" href="flower.css">
 </head>
 <body data-layout="custom">
 <div class="sky" aria-hidden="true">
-  <div class="glow glow-a"></div>
-  <div class="glow glow-b"></div>
-  <div class="glow glow-c"></div>
-  <div class="moon"></div>
-  <div id="clouds"></div>
-  <canvas id="stars"></canvas>
+  <canvas id="petals"></canvas>
 </div>
 <main class="team">
   <a class="back glass" href="index.html">← トップにもどる</a>
@@ -36,6 +31,7 @@
 <div class="toast" id="toast" role="status"></div>
 <noscript><p class="notice">このページの表示にはJavaScriptが必要です。</p></noscript>
 
+<script src="floating.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="members.js"></script>

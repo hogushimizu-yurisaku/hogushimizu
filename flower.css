@@ -1,0 +1,193 @@
+/* 雨の窓と金木犀のデザイン:style.css の上に重ねる */
+:root {
+  --ink: #1f3458;
+  --ink-soft: #2f486f;
+  --accent: #8a5fc8;
+  --silver: rgba(255,255,255,.9);
+}
+body { background: #c4dbe0; }
+.sky { background: #c4dbe0 url("images/bg.jpg") center / cover no-repeat; }
+
+.page { width: min(100% - 40px, 440px); }
+.contents { margin-top: 44px; }
+.catch:empty { display: none; }
+.name-en { text-shadow: 0 0 18px #fff, 0 0 6px #fff; }
+.catch, .name, .bio, .heading .ja, .footer { text-shadow: 0 0 8px rgba(255,255,255,.85), 0 0 2px rgba(255,255,255,.8); }
+.heading .en { text-shadow: 0 0 14px #fff, 0 0 4px #fff; }
+
+/* くもりガラスのボタン */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.5) 55%, rgba(255,255,255,.68));
+  border: 1px solid #fff;
+  box-shadow: 0 8px 22px rgba(46,82,140,.2), inset 0 0 16px rgba(255,255,255,.7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+@media (hover: hover) { .glass:hover { box-shadow: 0 0 24px #fff, 0 12px 26px rgba(46,82,140,.28), inset 0 0 18px #fff; } }
+.icon { background: linear-gradient(145deg, #fff8cc, #ffe37a); box-shadow: 0 0 0 1px #fff, inset 0 0 8px #fff; }
+.icon svg { stroke: #5b3b96; }
+.thumb { background: #cfe3f7; }
+.more summary::before { content: "★ "; color: #55b4e6; text-shadow: 0 0 6px #fff; }
+
+/* 表紙の写真:水滴のように丸い白ふち */
+.duo { position: relative; margin: 0 -4px; }
+.duo-frame { position: relative; z-index: 1; aspect-ratio: 4 / 3.3; padding: 7px; border-radius: 46% 46% 30px 30px / 22% 22% 30px 30px;
+  background: rgba(255,255,255,.75); box-shadow: 0 0 0 1px #fff, 0 20px 44px rgba(46,82,140,.25); }
+.duo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 28%; display: block; border-radius: inherit; }
+.duo .spark { display: none; }
+.profile .catch { margin-top: 18px; }
+.profile .name-en { margin-top: 16px; }
+
+/* YouTube */
+.feature { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border-radius: 26px; min-height: 92px;
+  background: linear-gradient(135deg, rgba(255,233,128,.92), rgba(255,250,214,.82) 60%, rgba(255,255,255,.75)); }
+.feature .icon { width: 58px; height: 58px; background: #fff; } .feature .icon svg { width: 28px; height: 28px; }
+.feature .title { font-size: 17px; }
+.kicker { font-family: var(--en); font-style: italic; font-size: 15px; color: #7a4fbd; letter-spacing: .08em; }
+.play-pill { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 14px; padding-left: 3px;
+  color: #fff; background: linear-gradient(145deg, #b48be6, #8a5fc8); box-shadow: 0 0 14px rgba(138,95,200,.55); animation: pulse 2.8s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+
+/* 動画 */
+.track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 18px; margin: 0 -20px; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: none; width: min(72vw, 270px); scroll-snap-align: center; display: flex; flex-direction: column; padding: 8px; border-radius: 24px; }
+.slide .thumb { position: relative; }
+.slide .play { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255,255,255,.82); }
+.slide .play::after { content: ""; position: absolute; left: 18px; top: 14px; border-left: 14px solid #8a5fc8; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.slide .text { padding: 10px 6px 4px; gap: 6px; }
+.slide .title { font-size: 13.5px; line-height: 1.6; }
+.tag { color: #573700; background: #ffe36e; }
+.swipe { text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--ink-soft); margin-top: -4px; }
+
+/* SNSの丸いアイコン */
+.bubbles { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 8px; }
+.bubble { display: flex; flex-direction: column; align-items: center; gap: 8px; color: inherit; text-decoration: none; font: inherit; background: none; border: 0; cursor: pointer; padding: 4px 0; }
+.bubble .icon { width: 62px; height: 62px; background: radial-gradient(circle at 32% 28%, #fff 0 30%, rgba(255,255,255,.62) 70%, rgba(255,255,255,.9));
+  box-shadow: 0 8px 16px rgba(46,82,140,.25), inset 0 -6px 10px rgba(120,170,230,.3); transition: transform .25s ease; }
+.bubble .icon svg { width: 27px; height: 27px; }
+.bubble .label { font-size: 11px; letter-spacing: .06em; font-weight: bold; }
+@media (hover: hover) { .bubble:hover .icon { transform: translateY(-4px); } }
+.bubble:active .icon { transform: scale(.92); }
+.bubble:focus-visible, .chip:focus-visible, .m-icon:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
+
+/* 2人のカード(ゆり=紫、さくら=黄色) */
+.members { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.panel { display: flex; flex-direction: column; gap: 9px; padding: 14px 12px; border-radius: 24px; background: rgba(255,255,255,.6);
+  border: 2px solid #c3a3ee; box-shadow: 0 8px 22px rgba(46,82,140,.2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.panel + .panel { border-color: #ffd84a; }
+.m-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 4px; }
+.m-en { font-family: var(--en); font-style: italic; font-size: 26px; line-height: 1.1; color: #6c42ad; }
+.panel + .panel .m-en { color: #8a5f00; }
+.m-ja { font-size: 10.5px; letter-spacing: .4em; text-indent: .4em; color: var(--ink-soft); }
+.m-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; color: var(--ink-soft); text-decoration: none; font-size: 11px; letter-spacing: .1em; }
+.m-icon img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 6px 16px rgba(46,82,140,.3); }
+.chip { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 10px 5px 6px; border-radius: 999px; color: inherit; text-decoration: none; font: inherit; cursor: pointer; text-align: left;
+  background: rgba(255,255,255,.75); border: 1px solid #fff; box-shadow: 0 2px 8px rgba(46,82,140,.12); transition: transform .2s ease; }
+.chip .icon { width: 32px; height: 32px; } .chip .icon svg { width: 17px; height: 17px; }
+.chip-title { font-size: 12.5px; font-weight: bold; flex: 1; }
+.soon { font-size: 9.5px; }
+@media (hover: hover) { .chip:hover { transform: translateY(-2px); } }
+.chip:active { transform: scale(.96); }
+.go { font-family: var(--en); font-size: 17px; color: var(--accent); }
+.chip.pagelink { background: linear-gradient(135deg, #fff1a6, #fffbe4); }
+.toast { color: var(--ink); }
+
+/* メンバー紹介ページ */
+.team-en, .face-en { color: #6c42ad; }
+.team-en { text-shadow: 0 0 14px #fff; }
+.c-lavender { --mc: #6c42ad; --mc-soft: rgba(190,156,236,.28); }
+.c-yellow { --mc: #805800; --mc-soft: rgba(255,224,90,.35); }
+.face .face-en { color: var(--mc); text-shadow: 0 0 10px #fff; }
+.face img { box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(46,82,140,.3); }
+.face.c-lavender[aria-expanded="true"] img { box-shadow: 0 0 0 5px #b48be6, 0 0 28px #b48be6; }
+.face.c-yellow[aria-expanded="true"] img { box-shadow: 0 0 0 5px #ffd21f, 0 0 28px #ffd21f; }
+.team .detail.c-lavender { border-color: #b48be6; }
+.team .detail.c-yellow { border-color: #ffd21f; }
+.team .detail { background: rgba(255,255,255,.82); }
+.tag-chip { color: #fff; background: var(--mc); }
+.photo { background: rgba(255,255,255,.5); }
+
+
+/* 水のように透けるボタン(背景になじませる) */
+.glass, .panel, .chip {
+  background: linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,.16) 55%, rgba(255,255,255,.34));
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: 0 6px 18px rgba(62,110,128,.12), inset 0 1px 10px rgba(255,255,255,.7);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+}
+.panel { border: 1px solid #c9b2ea; }
+.panel + .panel { border-color: #f1dc84; }
+.feature { background: linear-gradient(160deg, rgba(255,240,170,.62), rgba(255,255,255,.22) 60%, rgba(255,255,255,.4)); }
+.bubble .icon { background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85), rgba(255,255,255,.2) 60%, rgba(255,255,255,.55));
+  box-shadow: 0 8px 16px rgba(62,110,128,.18), inset 0 0 10px rgba(255,255,255,.85); }
+.duo-frame { padding: 4px; background: rgba(255,255,255,.45); box-shadow: 0 16px 36px rgba(62,110,128,.18); }
+.team .detail { background: rgba(255,255,255,.72); }
+
+#petals { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ===== 画面の大きさごとの配置 ===== */
+/* 小さいスマホ(幅360px以下) */
+@media (max-width: 360px) {
+  .page { width: calc(100% - 28px); }
+  .name-en { font-size: 50px; }
+  .members { grid-template-columns: 1fr; }
+  .bubbles { gap: 2px; }
+  .bubble .icon { width: 52px; height: 52px; }
+  .feature { padding: 14px 12px; gap: 10px; }
+  .feature .icon { width: 46px; height: 46px; }
+  .feature .title { font-size: 14.5px; }
+  .play-pill { width: 34px; height: 34px; }
+  .track { padding-left: 14px; padding-right: 14px; margin: 0 -14px; }
+}
+/* タブレット(縦) */
+@media (min-width: 600px) and (max-width: 959px) {
+  .page { width: min(100% - 64px, 560px); }
+  .track { flex-wrap: wrap; overflow: visible; padding: 0; margin: 0; }
+  .slide { width: calc(50% - 7px); }
+  .swipe { display: none; }
+}
+/* パソコン・横向きタブレット:左に写真と自己紹介、右にリンク */
+@media (min-width: 960px) {
+  .page { width: min(100% - 80px, 1040px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 64px; align-items: start; padding-top: 56px; }
+  .profile { position: sticky; top: 32px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 8px 16px 16px; margin: 0; scrollbar-width: none; }
+  .duo { max-width: min(440px, 62vh); margin: 0 auto; }
+  .contents { margin-top: 0; }
+  .contents > .section:first-child { margin-top: 0; }
+  .track { flex-wrap: wrap; overflow: visible; padding: 0; margin: 0; }
+  .slide { width: calc(50% - 7px); }
+  .swipe { display: none; }
+}
+/* 横長の画面では横長の背景を使う */
+@media (min-aspect-ratio: 1/1) { .sky { background-image: url("images/bg_wide.jpg"); } }
+
+/* 動画の列は、どの画面でも横1列で流れる */
+.track.flowing { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: none; padding: 4px 0 18px; margin: 0 -20px; }
+.track.flowing .slide { width: min(72vw, 260px); }
+@media (min-width: 600px) { .track.flowing { margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } }
+
+/* ===== 色分け:2人共通=水色、メンバーごと=メンバーカラー ===== */
+/* YouTube・動画の再生ボタン */
+.play-pill { background: linear-gradient(145deg, #a6e0fa, #55b4e6); box-shadow: 0 0 14px rgba(85,180,230,.65); }
+.slide .play::after { border-left-color: #55b4e6; }
+.feature { background: linear-gradient(160deg, rgba(180,228,252,.78), rgba(255,255,255,.3) 60%, rgba(200,236,253,.55)); }
+.feature .icon svg { stroke: #1f6f9f; }
+.kicker { color: #1f6f9f; }
+.tag { color: #14496b; background: #b9e5fb; }
+/* ほぐし水のSNS・お問い合わせ */
+.bubble .icon, .glass.row { background: linear-gradient(160deg, rgba(186,230,253,.9), rgba(214,241,255,.6) 55%, rgba(170,222,250,.8)); border: 1px solid #fff; }
+.bubble .icon svg, .glass.row .icon svg { stroke: #1f6f9f; }
+.glass.row .icon { background: #fff; }
+/* ふたりのことの見出しまわり */
+.team-en, .team-title { color: #1f6f9f; }
+.back, .match.glass { background: rgba(188,231,253,.82); }
+/* ゆり=薄紫 */
+.panel:first-child .chip, .detail.c-lavender .chip { background: rgba(212,190,248,.82); border-color: #fff; }
+.panel:first-child .chip .icon, .detail.c-lavender .chip .icon { background: #fff; }
+.panel:first-child .chip .icon svg, .detail.c-lavender .chip .icon svg { stroke: #6c42ad; }
+.panel:first-child .go { color: #6c42ad; }
+/* さくら=薄黄色 */
+.panel + .panel .chip, .detail.c-yellow .chip { background: rgba(255,233,140,.82); border-color: #fff; }
+.panel + .panel .chip .icon, .detail.c-yellow .chip .icon { background: #fff; }
+.panel + .panel .chip .icon svg, .detail.c-yellow .chip .icon svg { stroke: #805800; }
+.panel + .panel .go { color: #805800; }
+.glass.row .arrow { color: #1f6f9f; }

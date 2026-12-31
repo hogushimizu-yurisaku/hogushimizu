@@ -43,7 +43,7 @@
   }
 
   /* ---- 3. 動画(横にスワイプ) ---- */
-  const videos = [...list(site.start).map((v) => ({ tag: "はじめましてはここから", ...v })), ...list(site.picks)];
+  const videos = [...list(site.latest).map((v) => ({ tag: "最新動画", ...v })), ...list(site.start).map((v) => ({ tag: "はじめましてはここから", ...v })), ...list(site.picks)];
   if (videos.length) {
     const track = el("div", "track");
     for (const item of videos) {
@@ -58,8 +58,44 @@
       track.append(a);
     }
     const box = el("div");
-    box.append(track, el("p", "swipe", "← スワイプで動画が見られます →"));
+    box.append(track);
     main.append(section("Watch", "まずはここから見てみて", box));
+    flow(track);
+  }
+
+  /* 動画の列を、ゆっくり横に流し続ける(指で動かすこともできます) */
+  function flow(track) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = [...track.children];
+    for (const card of cards) {          // 同じ並びをもう1組つなげて、切れ目なく回す
+      const copy = card.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.tabIndex = -1;
+      track.append(copy);
+    }
+    track.classList.add("flowing");
+    let at = 0, last = 0, holdUntil = 0, held = false;
+    const hold = () => { held = true; };
+    const release = () => { held = false; holdUntil = performance.now() + 1500; };
+    track.addEventListener("pointerdown", hold);
+    track.addEventListener("touchstart", hold, { passive: true });
+    for (const type of ["pointerup", "pointercancel", "touchend", "touchcancel"]) window.addEventListener(type, release, { passive: true });
+    track.addEventListener("wheel", () => { holdUntil = performance.now() + 1500; }, { passive: true });
+    track.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") holdUntil = Infinity; });
+    track.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") holdUntil = 0; });
+    track.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) holdUntil = Infinity; });
+    track.addEventListener("focusout", () => { holdUntil = 0; });
+    const step = (now) => {
+      requestAnimationFrame(step);
+      const dt = Math.min((now - last) / 1000, .1); last = now;
+      const loop = track.children[cards.length].offsetLeft - track.children[0].offsetLeft;
+      if (!loop) return;
+      if (Math.abs(track.scrollLeft - at) > 2) at = track.scrollLeft;   // 指で動かした場所から続ける
+      if (!held && now > holdUntil) at += 28 * dt;                      // 流れる速さ(大きいほど速い)
+      at %= loop;
+      track.scrollLeft = at;
+    };
+    requestAnimationFrame(step);
   }
 
   /* ---- 4. ほぐし水のSNS(丸いアイコンを横に並べる) ---- */

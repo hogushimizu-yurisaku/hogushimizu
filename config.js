@@ -13,7 +13,7 @@ window.SITE = {
   // other:他己紹介 / color:"lavender"(薄紫) か "yellow"(薄黄色)
   members: [
     {
-      id: "yuri", en: "Yuri", name: "ゆり", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
+      id: "yuri", en: "Yuri", name: "百瀬悠里", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
       mbti: "INTP", tags: ["MBTI大好き"], color: "lavender",
       catchcopy: "考えることが好き。気になることは、とことん。",
       comment: "みんなが病まないような考え方ができたらなと思います。",
@@ -22,7 +22,7 @@ window.SITE = {
       sns: "personal",
     },
     {
-      id: "sakura", en: "Sakura", name: "さくら", icon: "images/sakura_icon.jpg", photo: "images/sakura.jpg",
+      id: "sakura", en: "Sakura", name: "橋本桜", icon: "images/sakura_icon.jpg", photo: "images/sakura.jpg",
       mbti: "ISTP", tags: ["天然"], color: "yellow",
       catchcopy: "楽しいことが1番！自分の好きなことしかしない。",
       comment: "女優になるために頑張ってます！",
@@ -77,6 +77,11 @@ window.SITE = {
     { title: "Instagram", note: "@hashimoto__sakura", icon: "instagram", url: "https://www.instagram.com/hashimoto__sakura" },
     { title: "TikTok",    note: "@sakura_h__03",      icon: "tiktok",    url: "https://www.tiktok.com/@sakura_h__03" },
     { title: "Threads",   note: "@hashimoto__sakura", icon: "threads",   url: "https://www.threads.com/@hashimoto__sakura" },
+  ],
+
+  // ③-0 最新動画(動画の列のいちばん最初に出ます)。新しい動画が出たら、この1行を書き換える
+  latest: [
+    { title: "今彼女がいない諸君!年末年始に出会いを作る方法", image: "https://i.ytimg.com/vi/nvK6twuG1D4/hq720.jpg", url: "https://youtu.be/nvK6twuG1D4" },
   ],
 
   // ③ 初めましての方はこちら(横に2つ並びます)
