@@ -1,0 +1,52 @@
+/* メンバー紹介ページ */
+.team { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 22px 18px 10px; text-align: center; }
+.back { display: inline-block; float: left; padding: 9px 16px; border-radius: 99px; font-size: 12px; color: inherit; text-decoration: none; }
+#team { clear: both; padding-top: 26px; }
+.team-en { font-family: var(--en); font-style: italic; font-size: 38px; line-height: 1.1; color: #ffe58f; text-shadow: 0 0 18px rgba(255,226,130,.5); }
+.team-title { font-size: 14px; letter-spacing: .4em; text-indent: .4em; font-weight: normal; }
+.team-lead { margin-top: 14px; font-size: 12px; color: var(--ink-soft); }
+.faces { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.face { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 0 8px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.face img { width: 100%; max-width: 170px; aspect-ratio: 1; border-radius: 50%; margin-bottom: 8px; box-shadow: 0 0 0 2px rgba(214,212,255,.6), 0 0 22px rgba(170,150,255,.6); transition: transform .25s ease, box-shadow .25s ease; }
+.face[aria-expanded="true"] img { transform: scale(1.05); box-shadow: 0 0 0 3px #ffe58f, 0 0 34px rgba(255,226,130,.85); }
+.face:active img { transform: scale(.95); }
+.face:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 20px; }
+.face-en { font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.1; color: #ffe58f; }
+.face-ja { font-size: 11px; letter-spacing: .4em; text-indent: .4em; }
+.face-mbti { font-size: 11px; letter-spacing: .18em; color: var(--ink-soft); }
+.detail { margin-top: 18px; padding: 16px; border-radius: 28px; animation: open .45s ease; }
+.detail[hidden] { display: none; }
+@keyframes open { from { opacity: 0; transform: translateY(12px); } }
+.photo { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.1); border: 1px dashed rgba(214,212,255,.6); font-size: 13px; color: var(--ink-soft); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.d-name { margin-top: 14px; font-size: 18px; letter-spacing: .3em; text-indent: .3em; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.tag-chip { padding: 5px 14px; border-radius: 99px; font-size: 12px; color: #4a3c9c; background: rgba(255,226,130,.9); }
+.d-comment { margin-top: 14px; font-size: 13px; line-height: 1.9; white-space: pre-line; }
+.d-facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin-top: 14px; text-align: left; font-size: 13px; }
+.d-facts dt { color: #ffe58f; }
+.d-sns { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+.match { margin-top: 24px; padding: 14px; border-radius: 20px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .detail { animation: none; } }
+.team .detail, .team .match { display: block; width: 100%; text-align: center; }
+.team .detail[hidden] { display: none; }
+
+/* 2人のカラー:ゆり=薄紫、さくら=薄黄色 */
+.c-lavender { --mc: #d9ccff; --mc-soft: rgba(217,204,255,.2); }
+.c-yellow { --mc: #fff0a8; --mc-soft: rgba(255,240,168,.18); }
+.face .face-en { color: var(--mc); }
+.face img { box-shadow: 0 0 0 2px var(--mc), 0 0 22px var(--mc-soft); }
+.face[aria-expanded="true"] img { box-shadow: 0 0 0 4px var(--mc), 0 0 34px var(--mc); }
+.team .detail { border: 2px solid var(--mc); }
+.d-name { display: flex; justify-content: center; align-items: baseline; gap: 12px; text-indent: 0; }
+.d-en { font-family: var(--en); font-style: italic; font-size: 30px; letter-spacing: .08em; color: var(--mc); }
+.d-name span + span { font-size: 13px; }
+.tag-chip { background: var(--mc); }
+.d-catch { margin-top: 16px; font-size: 14.5px; font-weight: bold; line-height: 1.8; color: var(--mc); }
+.d-comment { margin-top: 6px; }
+.d-facts { padding: 14px; border-radius: 16px; background: var(--mc-soft); }
+.d-facts dt { color: var(--mc); }
+.d-other { margin-top: 14px; padding: 14px; border-radius: 16px; border: 1px dashed var(--mc); text-align: left; font-size: 13px; line-height: 1.9; }
+.d-label { font-weight: bold; color: var(--mc); letter-spacing: .12em; margin-right: 10px; }
+.d-from { font-size: 11px; color: var(--ink-soft); }
+.d-other p { margin-top: 6px; }

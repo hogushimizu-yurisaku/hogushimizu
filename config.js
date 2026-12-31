@@ -8,6 +8,30 @@
    ===================================================== */
 window.SITE = {
 
+  // ⓪ メンバー紹介(members.html)
+  // catchcopy:大きめの一言 / comment:そのあとの文 / facts:["項目名", "内容"](行を足せば増えます)
+  // other:他己紹介 / color:"lavender"(薄紫) か "yellow"(薄黄色)
+  members: [
+    {
+      id: "yuri", en: "Yuri", name: "ゆり", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
+      mbti: "INTP", tags: ["MBTI大好き"], color: "lavender",
+      catchcopy: "考えることが好き。気になることは、とことん。",
+      comment: "みんなが病まないような考え方ができたらなと思います。",
+      facts: [["カラー", "薄紫"], ["好きなこと", "人間分析"], ["役割", "話す人"]],
+      other: { from: "さくらから見たゆり", text: "親父ギャグ大好きで一生ボケてる。なんでもできそうだけど抜けてるところはサポートしたくなる。" },
+      sns: "personal",
+    },
+    {
+      id: "sakura", en: "Sakura", name: "さくら", icon: "images/sakura_icon.jpg", photo: "images/sakura.jpg",
+      mbti: "ISTP", tags: ["天然"], color: "yellow",
+      catchcopy: "楽しいことが1番！自分の好きなことしかしない。",
+      comment: "女優になるために頑張ってます！",
+      facts: [["カラー", "薄黄色"], ["好きなこと", "寝ること"], ["役割", "天然"]],
+      other: { from: "ゆりから見たさくら", text: "根明で一緒にいたら自分も楽しくなってる。可愛いからなんでもしてあげたくなる。" },
+      sns: "sakura",
+    },
+  ],
+
   // ① プロフィール
   profile: {
     duoPhoto: "images/duo.jpg",           // ほぐし水ページで使う2人の写真(横長)

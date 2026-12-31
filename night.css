@@ -135,3 +135,9 @@ body { background: #2b2a78; }
 .chip.pagelink .icon { background: linear-gradient(145deg, #fff3c4, #ffd96a); }
 .chip.pagelink .icon svg { stroke: #6b4f00; }
 .go { color: #ffe58f; font-family: var(--en); font-size: 17px; }
+
+/* Members のアイコン(押すと紹介ページへ) */
+.m-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; color: #ffe9a8; text-decoration: none; font-size: 11px; letter-spacing: .1em; }
+.m-icon img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,226,130,.7), 0 0 20px rgba(170,150,255,.7); transition: transform .25s ease; }
+.m-icon:active img { transform: scale(.94); }
+.m-icon:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 16px; }

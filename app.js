@@ -133,7 +133,9 @@
     $("profile").append(portrait, el("p", "catch", p.catchcopy), ...(p.nameEn ? [el("p", "name-en", p.nameEn)] : []), el("h1", "name", p.name), el("p", "bio", p.bio));
     if (p.more) {
       const more = el("details", "more");
-      more.append(el("summary", "glass", "もっと読む"), el("p", "bio", p.more));
+      const label = el("summary", "glass", "もっと読む");
+      more.addEventListener("toggle", () => { label.textContent = more.open ? "閉じる" : "もっと読む"; });
+      more.append(label, el("p", "bio", p.more));
       $("profile").append(more);
     }
     if (p.name) document.title = `${p.name} | Links`;

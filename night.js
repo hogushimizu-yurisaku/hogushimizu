@@ -82,6 +82,13 @@
       const card = el("div", "panel");
       const head = el("div", "m-head");
       head.append(el("span", "m-en", en), el("span", "m-ja", ja));
+      const member = list(site.members).find((m) => m.id === en.toLowerCase());
+      if (member) {
+        const face = el("a", "m-icon");
+        face.href = `members.html#${member.id}`;
+        face.append(img(member.icon, `${ja}の紹介を見る`), el("span", "m-more", "紹介を見る"));
+        head.append(face);
+      }
       card.append(head);
       const pageUrl = (site.pages || {})[en.toLowerCase()];
       if (pageUrl) {
