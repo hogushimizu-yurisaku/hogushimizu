@@ -63,10 +63,11 @@
     flow(track);
   }
 
-  /* 動画の列を、ゆっくり横に流し続ける(指で動かすこともできます) */
+  /* 動画の列を、1枚ずつ送る(指で動かすこともできます) */
   function flow(track) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cards = [...track.children];
+    const WAIT = 2800;   // 1枚を見せる時間(ミリ秒)
+    const MOVE = 800;    // 次の1枚に動く時間(ミリ秒)
+    const cards = [...track.children], count = cards.length;
     for (const card of cards) {          // 同じ並びをもう1組つなげて、切れ目なく回す
       const copy = card.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
@@ -74,26 +75,51 @@
       track.append(copy);
     }
     track.classList.add("flowing");
-    let at = 0, last = 0, holdUntil = 0, held = false;
-    const hold = () => { held = true; };
-    const release = () => { held = false; holdUntil = performance.now() + 1500; };
+
+    // i番目のカードが真ん中に来る位置
+    const pitch = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const side = () => (track.clientWidth - track.children[0].offsetWidth) / 2;
+    const spot = (i) => i * pitch() - side();
+    const wrap = (i) => ((i - 1) % count + count) % count + 1;   // 1〜count にそろえる
+
+    let index = count, move = null, next = 0, placed = 0, held = false, touched = false;
+    const hold = () => { held = true; touched = true; move = null; };
+    const release = () => { if (held) { held = false; next = performance.now() + WAIT; } };
+    const byHand = () => { touched = true; move = null; next = performance.now() + WAIT; };
     track.addEventListener("pointerdown", hold);
     track.addEventListener("touchstart", hold, { passive: true });
     for (const type of ["pointerup", "pointercancel", "touchend", "touchcancel"]) window.addEventListener(type, release, { passive: true });
-    track.addEventListener("wheel", () => { holdUntil = performance.now() + 1500; }, { passive: true });
-    track.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") holdUntil = Infinity; });
-    track.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") holdUntil = 0; });
-    track.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) holdUntil = Infinity; });
-    track.addEventListener("focusout", () => { holdUntil = 0; });
+    track.addEventListener("wheel", byHand, { passive: true });
+    track.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { byHand(); next = Infinity; } });
+    track.addEventListener("focusout", () => { next = performance.now() + WAIT; });
+
     const step = (now) => {
       requestAnimationFrame(step);
-      const dt = Math.min((now - last) / 1000, .1); last = now;
-      const loop = track.children[cards.length].offsetLeft - track.children[0].offsetLeft;
-      if (!loop) return;
-      if (Math.abs(track.scrollLeft - at) > 2) at = track.scrollLeft;   // 指で動かした場所から続ける
-      if (!held && now > holdUntil) at += 28 * dt;                      // 流れる速さ(大きいほど速い)
-      at %= loop;
-      track.scrollLeft = at;
+      if (pitch() <= 0) return;
+      if (placed !== track.clientWidth) {   // 最初と、画面の幅が変わったときに位置を合わせる
+        placed = track.clientWidth;
+        move = null;
+        track.scrollLeft = spot(index);
+        next = now + WAIT;
+      }
+      if (held) return;
+      if (move) {
+        const t = Math.min((now - move.start) / MOVE, 1);
+        const eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        track.scrollLeft = move.from + (move.to - move.from) * eased;
+        if (t === 1) { move = null; next = now + WAIT; }
+        return;
+      }
+      if (now < next) return;
+      if (touched) {                        // 指で動かしたあとは、いちばん近いカードから続ける
+        index = wrap(Math.round((track.scrollLeft + side()) / pitch()));
+        touched = false;
+      } else {
+        if (index > count) index -= count;  // 2組目の先まで来たら、同じ絵の1組目に戻る
+        track.scrollLeft = spot(index);
+        index += 1;
+      }
+      move = { from: track.scrollLeft, to: spot(index), start: now };
     };
     requestAnimationFrame(step);
   }
