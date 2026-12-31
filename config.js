@@ -15,8 +15,8 @@ window.SITE = {
     {
       id: "yuri", en: "Yuri", name: "百瀬悠里", video: "https://youtu.be/N6B43-QMQYE", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
       mbti: "INTP", tags: ["MBTI大好き"], color: "lavender",
-      catchcopy: "考えることが好き。気になることは、とことん。",
-      comment: "みんなが病まないような考え方ができたらなと思います。",
+      catchcopy: "考えることが好き。気になることはとことん。",
+      comment: "みんなが病まないような考え方ができたらなと思います",
       facts: [["カラー", "薄紫"], ["好きなこと", "人間分析"], ["役割", "話す人"]],
       other: { from: "さくらから見たゆり", text: "親父ギャグ大好きで一生ボケてる。なんでもできそうだけど抜けてるところはサポートしたくなる。" },
       sns: "personal",
