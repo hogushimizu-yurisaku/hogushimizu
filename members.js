@@ -26,7 +26,14 @@
     const button = el("button", `face ${color}`);
     button.type = "button";
     button.append(img(m.icon, ""), el("span", "face-en", m.en), el("span", "face-ja", m.name), el("span", "face-mbti", m.mbti));
-    faces.append(button);
+    const person = el("div", "person");
+    person.append(button);
+    if (m.video) {                        // MBTIの下の動画ボタン
+      const video = linkBox({ url: m.video }, `type-video ${color}`);
+      video.append(el("span", "", `▶ ${m.mbti}の動画`));
+      person.append(video);
+    }
+    faces.append(person);
 
     const detail = el("section", `detail glass ${color}`);
     detail.id = `detail-${m.id}`;
@@ -75,7 +82,7 @@
     });
   }
 
-  root.append(el("p", "match glass", "ふたりとも「ITP」。ちがいは N と S だけ ✦"));
+  root.append(el("p", "match glass", "ふたりとも「IXTP」。ちがいは N と S だけ ✦"));
   document.getElementById("footer").textContent = "© ほぐし水";
   show(location.hash.slice(1));   // トップのアイコンから来たときは、その人を開いた状態にする
 })();

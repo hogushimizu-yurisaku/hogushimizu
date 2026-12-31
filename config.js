@@ -13,16 +13,16 @@ window.SITE = {
   // other:他己紹介 / color:"lavender"(薄紫) か "yellow"(薄黄色)
   members: [
     {
-      id: "yuri", en: "Yuri", name: "百瀬悠里", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
+      id: "yuri", en: "Yuri", name: "百瀬悠里", video: "https://youtu.be/N6B43-QMQYE", icon: "images/yuri_icon.jpg", photo: "images/yuri.jpg",
       mbti: "INTP", tags: ["MBTI大好き"], color: "lavender",
-      catchcopy: "考えることが好き。気になることはとことん。",
-      comment: "みんなが病まないような考え方ができたらなと思います",
+      catchcopy: "考えることが好き。気になることは、とことん。",
+      comment: "みんなが病まないような考え方ができたらなと思います。",
       facts: [["カラー", "薄紫"], ["好きなこと", "人間分析"], ["役割", "話す人"]],
       other: { from: "さくらから見たゆり", text: "親父ギャグ大好きで一生ボケてる。なんでもできそうだけど抜けてるところはサポートしたくなる。" },
       sns: "personal",
     },
     {
-      id: "sakura", en: "Sakura", name: "橋本桜", icon: "images/sakura_icon.jpg", photo: "images/sakura.jpg",
+      id: "sakura", en: "Sakura", name: "橋本桜", video: "https://youtu.be/9b_qphvLyos", icon: "images/sakura_icon.jpg", photo: "images/sakura.jpg",
       mbti: "ISTP", tags: ["天然"], color: "yellow",
       catchcopy: "楽しいことが1番！自分の好きなことしかしない。",
       comment: "女優になるために頑張ってます！",

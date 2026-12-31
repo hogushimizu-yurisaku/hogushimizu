@@ -191,3 +191,9 @@ body { background: #c4dbe0; }
 .panel + .panel .chip .icon svg, .detail.c-yellow .chip .icon svg { stroke: #805800; }
 .panel + .panel .go { color: #805800; }
 .glass.row .arrow { color: #1f6f9f; }
+
+/* MBTIの下の動画ボタン(メンバーカラー) */
+.person { display: flex; flex-direction: column; align-items: center; }
+.type-video { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; border-radius: 999px; border: 1px solid #fff; font-size: 12.5px; font-weight: bold; text-decoration: none; color: var(--ink); box-shadow: 0 6px 14px rgba(62,110,128,.18); }
+.type-video.c-lavender { background: rgba(212,190,248,.92); }
+.type-video.c-yellow { background: rgba(255,233,140,.92); }
